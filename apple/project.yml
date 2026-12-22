@@ -1,0 +1,46 @@
+name: Peelroom
+options:
+  deploymentTarget:
+    macOS: "15.0"
+    iOS: "18.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: 1.0
+    CURRENT_PROJECT_VERSION: 1
+    PRODUCT_NAME: Peelroom
+    PRODUCT_BUNDLE_IDENTIFIER: org.peelroom.editor
+    INFO_PLIST_FILE: App/Info.plist
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    GENERATE_INFOPLIST_FILE: NO
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    CODE_SIGN_STYLE: Automatic
+targetTemplates:
+  Editor:
+    type: application
+    sources:
+      - Sources/PeelroomKit
+      - path: ../offline/PocketPicker.swift
+        optional: true
+      - path: ../offline/generated/Sources
+        optional: true
+      - path: App
+        excludes: [Info.plist]
+    postBuildScripts:
+      - name: Bundle local editor
+        script: '"$SRCROOT/bundle-web.sh"'
+        basedOnDependencyAnalysis: false
+    scheme:
+      gatherCoverageData: false
+targets:
+  PeelroomMac:
+    templates: [Editor]
+    platform: macOS
+  PeelroomPhone:
+    templates: [Editor]
+    platform: iOS
+    settings:
+      TARGETED_DEVICE_FAMILY: 1
+      SUPPORTS_MACCATALYST: NO
+      SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO

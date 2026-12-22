@@ -1,0 +1,93 @@
+#!/usr/bin/env node
+'use strict';
+
+const { readFileSync } = require('node:fs');
+const { join } = require('node:path');
+const { parseArgs } = require('node:util');
+const { prepare, save } = require('./recipe.cjs');
+const { execute } = require('./engine.cjs');
+
+const usage = `Usage: peelroom run <recipe.json|-> [--backend auto|native|chromium]
+       peelroom inspect <project.peel> [--backend auto|native|chromium]
+       peelroom schema [--json]
+       peelroom web [port]
+
+Recipe paths resolve beside the recipe, or from the current directory for '-'.
+Use new output names in existing directories. No source files are overwritten.
+Auto prefers the installed Mac app (PEELROOM_APP), then isolated headless
+Chromium (PEELROOM_CHROME). See cli/README.md for setup.`;
+
+async function main() {
+  const { positionals, values } = parseArgs({
+    allowPositionals: true,
+    options: {
+      json: { type: 'boolean' },
+      help: { type: 'boolean', short: 'h' },
+      backend: { type: 'string', default: 'auto' },
+    },
+  });
+  const [action, file] = positionals;
+  if (values.help || !action || action === 'help') return console.log(usage);
+  if (action === 'web' && positionals.length <= 2) {
+    const port = Number(file ?? 4789);
+    if (!Number.isInteger(port) || port < 0 || port > 65535) throw Error('Use a local port from 0 to 65535.');
+    process.title = 'Peelroom Local Editor';
+    const { url } = await require('../scripts/serve.cjs').serve(port);
+    console.log('Peelroom · ' + url + ' · Ctrl-C to stop.');
+    return;
+  }
+  if (action === 'schema' && positionals.length === 1) {
+    if (values.json)
+      return console.log(
+        JSON.stringify(
+          {
+            version: 1,
+            common: ['op', 'ref'],
+            steps: require('../web/core/commands.js').fields,
+            pickers: ['auto', 'basic', 'vision', 'pocket'],
+            outputs: ['project', 'png', 'jpeg', 'preview', 'mask'],
+            areas: ['all', 'selection', 'frame'],
+          },
+          null,
+          2
+        )
+      );
+    const guide = readFileSync(join(__dirname, 'README.md'), 'utf8');
+    const contract = readFileSync(join(__dirname, '..', 'docs', 'interface.md'), 'utf8');
+    console.log(
+      [
+        usage,
+        guide.slice(guide.indexOf('## Recipe format')),
+        contract.slice(contract.indexOf('### Step vocabulary')),
+      ].join('\n\n')
+    );
+    return;
+  }
+  if (!['run', 'inspect'].includes(action) || positionals.length !== 2) throw Error(usage);
+  if (!['auto', 'native', 'chromium'].includes(values.backend)) throw Error('Unknown backend. ' + usage);
+  const { request, targets } = prepare(action, file);
+  const { backend, response } = await execute(values.backend, request);
+  if (response?.ok === false) {
+    const { error, step } = response;
+    throw Object.assign(Error(error || 'Editor rejected request'), { step });
+  }
+  const { ok, revision, layers, selection, refs, outputs, frame, methods } = response || {};
+  if (
+    ok !== true ||
+    !Number.isSafeInteger(revision) ||
+    !Array.isArray(layers) ||
+    !Array.isArray(selection) ||
+    !refs ||
+    !outputs
+  )
+    throw Error('Invalid editor response');
+  const files = save(targets, outputs);
+  console.log(
+    JSON.stringify({ ok, backend, revision, layers, selection, refs, frame, methods, outputs: files })
+  );
+}
+
+main().catch(({ message, step }) => {
+  console.log(JSON.stringify({ ok: false, error: message, step }));
+  process.exitCode = 1;
+});

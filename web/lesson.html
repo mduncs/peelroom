@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="dark">
+  <title>Try a lift · Peelroom</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="fonts.css">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);background:#15171a;color:#fff;font:500 14px/1.28 system-ui,sans-serif}
+    header{display:flex;align-items:center;gap:20px;padding:calc(10px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 10px max(18px,env(safe-area-inset-left));background:#e0fa89;color:#181b1e}
+    b{letter-spacing:-.3px;border-right:1px solid #8ca94a;padding-right:18px}
+    button{font:inherit;font-weight:650;margin-left:auto;color:#f5f6ef;background:#1d201a;border:0;padding:10px 17px;border-radius:20px;cursor:pointer;white-space:nowrap}
+    button:hover{background:#42493c}
+    peel-room{display:block;min-height:0;width:100%;height:100%}
+    @media(max-width:680px){b{display:none}header{gap:10px;font-size:13px;padding-inline:14px}button{padding:10px 13px}}
+    @media(max-height:450px){header{padding-block:4px;font-size:12px}button{padding-block:7px}}
+  </style>
+  <script type="module" src="lesson.js"></script>
+</head>
+<body>
+  <header>
+    <b>Try a lift</b>
+    <span role="status" id="note">Opening the practice project…</span>
+    <button id="action" disabled>Show me</button>
+  </header>
+  <peel-room label="Transfer the sunglasses"></peel-room>
+</body>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Peelroom"
+  short_description: "Edit layered memes and refine local cutouts"
+  default_prompt: "Use $peelroom to cut out the subject in my photo and save a transparent PNG and an editable .peel project."

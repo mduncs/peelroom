@@ -1,0 +1,14 @@
+.scratch.noindex/
+.swiftpm/
+.build/
+DerivedData/
+node_modules/
+dist/
+out/
+*.xcuserstate
+xcuserdata/
+*~.peel
+web/providers/runtime/
+web/providers/weights/
+.DS_Store
+*.log

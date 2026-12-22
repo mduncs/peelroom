@@ -1,0 +1,13 @@
+{
+  "steps": [
+    { "op": "frame", "x": 0, "y": 0, "width": 600, "height": 400 },
+    { "op": "shape", "shape": "rect", "name": "Omitted background", "fill": "#25264a", "width": 600, "height": 400 },
+    { "op": "shape", "shape": "burst", "name": "Sunburst", "ref": "badge", "fill": "#deff62", "width": 350, "height": 350, "x": 300, "y": 200 },
+    { "op": "caption", "name": "Punchline", "ref": "words", "text": "BRB!", "x": 300, "y": 200, "font": "Caveat", "fontSize": 94, "rotation": -9, "fill": "#16161f", "outlineWidth": 0 },
+    { "op": "select", "ids": ["badge", "words"] }
+  ],
+  "outputs": [
+    { "key": "piece", "kind": "project", "area": "selection", "path": "badge.peel" },
+    { "key": "proof", "kind": "png", "area": "frame", "path": "first.png" }
+  ]
+}

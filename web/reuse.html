@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#151616">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'self' blob:; object-src 'none'; base-uri 'none'">
+  <title>Peelroom · Two projects</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="fonts.css">
+  <style>
+    *{box-sizing:border-box}body{color:#f8f9f5;background:#101112;font:500 14px/1.4 "DM Sans",sans-serif;margin:0 auto;padding:22px 28px 16px;max-width:2100px}
+    header,footer,section>div{display:flex;gap:12px;align-items:center}header{margin-bottom:22px}header img{width:38px}
+    h1{font-weight:700;font-size:22px;letter-spacing:-.7px;margin:0}p{margin:0;color:#a6a8ab}
+    main{display:grid;grid-template-columns: minmax(0,1.42fr) minmax(0,1fr);gap:18px}
+    section{display:flex;flex-direction:column;min-width:0}section>div{color:#b8babf;padding:0 0 9px 6px;font-size:13px}
+    section strong{color:#fff;font-size:14px}section em{font-style:normal;color:#e2fc86;font-weight:700}
+    peel-room{display:block;isolation:isolate;height:clamp(550px,calc(100dvh - 172px),1000px);border:1px solid #363940;overflow:hidden;border-radius:16px}
+    button{border:none;background:#dafb62;color:#181b19;border-radius:12px;font:700 14px/1 "DM Sans",sans-serif;padding:15px 19px;white-space:nowrap;margin-left:auto;cursor:pointer}
+    button:disabled{opacity:.4}button:hover{background:#ebff99}footer{margin:14px 2px 0;color:#a3a6ab;justify-content:space-between;font-size:13px}#note{color:#dffb79}
+    @media (max-width:930px){main{grid-template-columns:1fr}body{padding:16px 12px}header{flex-wrap:wrap;gap:9px}header img{display:none}button{margin:0}footer{flex-wrap:wrap}}
+  </style>
+  <script type="module" src="reuse.js"></script>
+</head>
+<body>
+  <header>
+    <img src="assets/mark.svg" alt="">
+    <div><h1>Two projects, one cutout</h1>
+      <p>Select a layer in the first project. Send an editable copy to the poster.</p></div>
+    <button id="transfer" disabled>Copy into poster →</button>
+  </header>
+  <main>
+    <section><div><em>01</em><strong>Source</strong> · Select one or more layers</div>
+      <peel-room id="source" label="Source project" example></peel-room></section>
+    <section><div><em>02</em><strong>Poster</strong> · Independent history</div>
+      <peel-room id="poster" label="Destination poster"></peel-room></section>
+  </main>
+  <footer><span id="note" role="status">Opening both editors…</span><span>Temporary workspaces · Save a .peel file to continue later.</span></footer>
+</body>
+</html>

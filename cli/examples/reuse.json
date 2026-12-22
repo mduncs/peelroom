@@ -1,0 +1,14 @@
+{
+  "inputs": { "badge": "badge.peel" },
+  "steps": [
+    { "op": "frame", "x": 0, "y": 0, "width": 900, "height": 600 },
+    { "op": "shape", "shape": "rect", "name": "Sky", "fill": "#4372ed", "width": 900, "height": 600 },
+    { "op": "caption", "text": "OUT OF\nOFFICE", "fontSize": 178, "lineSpacing": 1.05, "italic": true, "outlineWidth": 0, "fill": "#fff7dc", "x": 318, "y": 295, "rotation": -6 },
+    { "op": "insert", "input": "badge", "x": 733, "y": 380, "width": 270, "ref": "words" },
+    { "op": "text", "id": "words", "text": "OK!" }
+  ],
+  "outputs": [
+    { "key": "edit", "kind": "project", "path": "poster.peel" },
+    { "key": "poster", "kind": "png", "area": "frame", "path": "poster.png" }
+  ]
+}
